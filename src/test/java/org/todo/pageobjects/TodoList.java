@@ -1,0 +1,13 @@
+package org.todo.pageobjects;
+
+import com.microsoft.playwright.Page;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+public class TodoList {
+    private static final String TODO_LIST_ELEMENT = "#todo-list";
+
+    public void checkTodoDisplayed(Page page, String name) {
+        assertThat(page.locator(TODO_LIST_ELEMENT)).containsText(name);
+    }
+}
