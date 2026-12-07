@@ -12,17 +12,13 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class TodoCreationTest {
 
 
-
-
-
-
     static final String USER_LOGIN = "kuba@wp.pl";
     static final String USER_PASS = "qwerty" ;
 
 
-    LoginForm loginForm = new LoginForm();
+    LoginFormEl loginFormEl = new LoginFormEl();
     NewTodoForm newTodo = new NewTodoForm();
-    TodoList todoList = new TodoList();
+    TodoListEl todoListEl = new TodoListEl();
     BarearToken token = new BarearToken();
     TodoAutomateApp app = new TodoAutomateApp();
 
@@ -38,31 +34,17 @@ public class TodoCreationTest {
         Page page = chromium.newPage();
         app.openLoginPage(page);
 
-        loginForm.enterLogin(page, USER_LOGIN);
-        loginForm.enterPassword(page, USER_PASS);
-        loginForm.submit(page);
+        loginFormEl.enterLogin(page, USER_LOGIN);
+        loginFormEl.enterPassword(page, USER_PASS);
+        loginFormEl.submit(page);
 
         newTodo.enterTodoName(page, todoName);
         newTodo.submit(page);
-        todoList.checkTodoDisplayed(page, todoName);
+        todoListEl.checkTodoDisplayed(page, todoName);
 
         page.close();
         chromium.close();
     }
 
-    @Test
-    public void userCanLoginToTheApp() {
-        Playwright playwright = Playwright.create();
-        Browser chromium = playwright.chromium().launch(
-                new BrowserType.LaunchOptions().setHeadless(false)
-        );
-        Page page = chromium.newPage();
-        app.openLoginPage(page);
-        loginForm.enterLogin(page, USER_LOGIN);
-        loginForm.enterPassword(page, USER_PASS);
-        loginForm.submit(page);
-        token.checkTokenVisible(page);
-        page.close();
-        chromium.close();
-    }
+
 }

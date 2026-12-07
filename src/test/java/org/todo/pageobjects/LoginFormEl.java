@@ -2,7 +2,7 @@ package org.todo.pageobjects;
 
 import com.microsoft.playwright.Page;
 
-public class LoginForm {
+public class LoginFormEl {
 
     private static final String EMAIL_ELEMENT = "#login-email";
     private static final String PASSWORD_ELEMENT = "#login-password";
