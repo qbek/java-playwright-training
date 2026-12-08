@@ -7,12 +7,12 @@ public class TodoCreationTest extends BaseTestSetup {
     @Test
     public void userCanCreateNewTodo() {
         String todoName = "Umyj okna!!!";
-        app.openLoginPage(page);
-        loginFormEl.enterLogin(page, USER_LOGIN);
-        loginFormEl.enterPassword(page, USER_PASS);
-        loginFormEl.submit(page);
+        app.openLoginPage();
+        loginFormEl.enterLogin(USER_LOGIN);
+        loginFormEl.enterPassword(USER_PASS);
+        loginFormEl.submit();
         newTodo.enterTodoName(todoName);
         newTodo.submit();
-        todoListEl.checkTodoDisplayed(page, todoName);
+        todoListEl.checkTodoDisplayed(todoName);
     }
 }

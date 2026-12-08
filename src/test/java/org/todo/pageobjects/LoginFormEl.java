@@ -1,26 +1,25 @@
 package org.todo.pageobjects;
 
-import com.microsoft.playwright.Page;
 import net.serenitybdd.annotations.Step;
 
-public class LoginFormEl {
+public class LoginFormEl extends BasePageObject {
 
     private static final String EMAIL_ELEMENT = "#login-email";
     private static final String PASSWORD_ELEMENT = "#login-password";
     private static final String SINGIN_BUTTON_ELEMENT = "#login-form button";
 
-    @Step("User enters {1} as login")
-    public void enterLogin(Page page, String login) {
-        page.locator(EMAIL_ELEMENT).fill(login);
+    @Step("User enters {0} as login")
+    public void enterLogin(String login) {
+        getPage().locator(EMAIL_ELEMENT).fill(login);
     }
 
-    @Step("User enters {1} as password")
-    public void enterPassword(Page page, String password) {
-        page.locator(PASSWORD_ELEMENT).fill(password);
+    @Step("User enters {0} as password")
+    public void enterPassword(String password) {
+        getPage().locator(PASSWORD_ELEMENT).fill(password);
     }
 
     @Step("User submits form")
-    public void submit(Page page) {
-        page.locator(SINGIN_BUTTON_ELEMENT).click();
+    public void submit() {
+        getPage().locator(SINGIN_BUTTON_ELEMENT).click();
     }
 }

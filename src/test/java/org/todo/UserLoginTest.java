@@ -6,10 +6,10 @@ public class UserLoginTest extends BaseTestSetup {
 
     @Test
     public void userCanLoginToTheApp() {
-        app.openLoginPage(page);
-        loginFormEl.enterLogin(page, USER_LOGIN);
-        loginFormEl.enterPassword(page, USER_PASS);
-        loginFormEl.submit(page);
+        app.openLoginPage();
+        loginFormEl.enterLogin(USER_LOGIN);
+        loginFormEl.enterPassword(USER_PASS);
+        loginFormEl.submit();
         token.checkTokenVisible();
     }
 }
