@@ -11,8 +11,8 @@ public class TodoCreationTest extends BaseTestSetup {
         loginFormEl.enterLogin(page, USER_LOGIN);
         loginFormEl.enterPassword(page, USER_PASS);
         loginFormEl.submit(page);
-        newTodo.enterTodoName(page, todoName);
-        newTodo.submit(page);
+        newTodo.enterTodoName(todoName);
+        newTodo.submit();
         todoListEl.checkTodoDisplayed(page, todoName);
     }
 }

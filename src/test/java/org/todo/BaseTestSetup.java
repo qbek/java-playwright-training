@@ -4,6 +4,7 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import net.serenitybdd.annotations.Steps;
+import net.serenitybdd.core.Serenity;
 import net.serenitybdd.junit5.SerenityJUnit5Extension;
 import net.serenitybdd.playwright.PlaywrightSerenity;
 import org.junit.jupiter.api.AfterEach;
@@ -36,6 +37,7 @@ public class BaseTestSetup {
         chromium = playwright.chromium().launch();
         page = chromium.newPage();
         PlaywrightSerenity.registerPage(page);
+        Serenity.setSessionVariable("page").to(page);
     }
 
     @AfterEach

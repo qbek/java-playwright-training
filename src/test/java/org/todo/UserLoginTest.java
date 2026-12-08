@@ -10,6 +10,6 @@ public class UserLoginTest extends BaseTestSetup {
         loginFormEl.enterLogin(page, USER_LOGIN);
         loginFormEl.enterPassword(page, USER_PASS);
         loginFormEl.submit(page);
-        token.checkTokenVisible(page);
+        token.checkTokenVisible();
     }
 }
