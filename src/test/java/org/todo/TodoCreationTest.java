@@ -14,5 +14,6 @@ public class TodoCreationTest extends BaseTestSetup {
         precondition.userIsLogedIn(USER_LOGIN, USER_PASS);
         actions.userCreatesNewTodo(todoName);
         validations.userChecksTodoCreated(todoName);
+
     }
 }

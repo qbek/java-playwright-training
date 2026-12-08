@@ -12,6 +12,7 @@ public class Precondition {
     @Steps
     Actions actions;
 
+
     @Step
     public void appIsOpened() {
         app.openLoginPage();
@@ -23,5 +24,13 @@ public class Precondition {
         actions.userSingInToApp(login, pass);
     }
 
+    @Step
+    public void userHasTodoCreated(String todoName) {
+        actions.userCreatesNewTodo(todoName);
+    }
 
+    public void userHasCompletedTodo() {
+        userHasTodoCreated("sasfd");
+//        actions.userCompletesTodo();
+    }
 }

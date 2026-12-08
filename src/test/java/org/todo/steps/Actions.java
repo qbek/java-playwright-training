@@ -25,4 +25,8 @@ public class Actions {
         newTodo.enterTodoName(todoName);
         newTodo.submit();
     }
+
+    public void userCompletesTodo(String todoName) {
+        
+    }
 }

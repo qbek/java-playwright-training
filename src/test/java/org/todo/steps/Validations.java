@@ -22,4 +22,8 @@ public class Validations {
     public void userChecksTodoCreated(String todoName) {
         todoListEl.checkTodoDisplayed(todoName);
     }
+
+    public void userChecksTodoCompleted(String todoName) {
+        
+    }
 }
