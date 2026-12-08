@@ -2,14 +2,16 @@ package org.todo;
 
 import org.junit.jupiter.api.Test;
 
+import static org.todo.data.Environment.USER_LOGIN;
+import static org.todo.data.Environment.USER_PASS;
+
 public class UserLoginTest extends BaseTestSetup {
 
     @Test
     public void userCanLoginToTheApp() {
-        app.openLoginPage();
-        loginFormEl.enterLogin(USER_LOGIN);
-        loginFormEl.enterPassword(USER_PASS);
-        loginFormEl.submit();
-        token.checkTokenVisible();
+        precondition.appIsOpened();
+        actions.userSingInToApp(USER_LOGIN, USER_PASS);
+        validations.userCheckIsSingIn();
     }
+
 }

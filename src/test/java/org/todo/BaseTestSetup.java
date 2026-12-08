@@ -10,25 +10,22 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.todo.pageobjects.*;
+import org.todo.steps.Actions;
+import org.todo.steps.Precondition;
+import org.todo.steps.Validations;
 
 @ExtendWith(SerenityJUnit5Extension.class)
 public class BaseTestSetup {
-    static final String USER_LOGIN = "kuba@wp.pl";
-    static final String USER_PASS = "qwerty" ;
-
     Page page;
     Browser chromium;
 
     @Steps
-    LoginFormEl loginFormEl;
+    Precondition precondition;
     @Steps
-    NewTodoForm newTodo;
+    Actions actions;
     @Steps
-    BarearToken token;
-    @Steps
-    TodoAutomateApp app;
-    @Steps
-    TodoListEl todoListEl;
+    Validations validations;
+
 
     @BeforeEach
     public void browserSetup() {

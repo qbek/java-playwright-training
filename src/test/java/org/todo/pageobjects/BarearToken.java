@@ -10,6 +10,6 @@ public class BarearToken extends BasePageObject {
     @Step
     public void checkTokenVisible() {
         //        PlaywrightAssertions.assertThat(page.locator(".token-info")).isVisible();
-        assertThat(getPage().locator(TOKEN_INFO_ELEMENT)).isVisible();
+        assertThat(getPage().locator(TOKEN_INFO_ELEMENT)).isVisible(getVisibleTimeout());
     }
 }
